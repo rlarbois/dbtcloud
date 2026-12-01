@@ -1,15 +1,16 @@
-name: 'delta_demo'
-version: '1.1'
+name: delta_demo
+version: 1.0.0
 config-version: 2
 
-profile: 'databricks_demo'
+profile: databricks_demo
 
-source-paths: ["models"]
+model-paths: ["models"]
 macro-paths: ["macros"]
 seed-paths: ["seeds"]
 snapshot-paths: ["snapshots"]
 
 target-path: "target"
+
 clean-targets:
   - "target"
   - "dbt_modules"
@@ -17,14 +18,16 @@ clean-targets:
 models:
   delta_demo:
     +materialized: view
+
     bronze:
       +materialized: table
       +schema: bronze_layer
+
     silver:
       +materialized: table
       +schema: silver_layer
+
     gold:
-      # +materialized: table
       +schema: gold_layer
 
 seeds:
